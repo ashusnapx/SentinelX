@@ -1,0 +1,121 @@
+version: '3.8'
+
+services:
+  # Frontend Dashboard
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: sentinelx-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - iot-sim
+      - blockchain
+      - security
+    networks:
+      - sentinelx-net
+
+  # IoT Device Simulator Service
+  iot-sim:
+    build:
+      context: ./backend/iot-sim
+      dockerfile: Dockerfile
+    container_name: sentinelx-iot-sim
+    ports:
+      - "8000:8000"
+    environment:
+      - MQTT_BROKER=mosquitto
+      - MONGO_URI=mongodb://mongodb:27017
+    depends_on:
+      - mosquitto
+      - mongodb
+    networks:
+      - sentinelx-net
+
+  # Blockchain Transaction Validator Service
+  blockchain:
+    build:
+      context: ./backend/blockchain
+      dockerfile: Dockerfile
+    container_name: sentinelx-blockchain
+    ports:
+      - "8080:8080"
+    environment:
+      - ETH_NOTE_URL=http://ganache:8545
+    networks:
+      - sentinelx-net
+
+  # Security Testing Engine
+  security:
+    build:
+      context: ./backend/security
+      dockerfile: Dockerfile
+    container_name: sentinelx-security
+    ports:
+      - "8001:8001"
+    environment:
+      - POSTGRES_URI=postgresql://user:password@postgres:5432/sentinelx
+    depends_on:
+      - postgres
+    networks:
+      - sentinelx-net
+
+  # Infrastructure Services
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: sentinelx-mosquitto
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+    networks:
+      - sentinelx-net
+
+  mongodb:
+    image: mongo:6
+    container_name: sentinelx-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - sentinelx-net
+
+  postgres:
+    image: postgres:15
+    container_name: sentinelx-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=sentinelx
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - sentinelx-net
+
+  # Optional: Local Blockchain (Ganache CLI equivalent)
+  # For now, we can omit if the Go service mocks it or uses an external testnet.
+  # But for a self-contained environment, let's include it.
+  # Note: running ganache-cli
+  ganache:
+    image: trufflesuite/ganache-cli:latest
+    container_name: sentinelx-ganache
+    ports:
+      - "8545:8545"
+    networks:
+      - sentinelx-net
+
+networks:
+  sentinelx-net:
+    driver: bridge
+
+volumes:
+  mosquitto_data:
+  mosquitto_log:
+  mongodb_data:
+  postgres_data:

@@ -1,0 +1,48 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: sentinelx-frontend
+spec:
+  type: LoadBalancer
+  selector:
+    app: sentinelx-frontend
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sentinelx-iot-sim
+spec:
+  selector:
+    app: sentinelx-iot-sim
+  ports:
+    - protocol: TCP
+      port: 8000
+      targetPort: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sentinelx-blockchain
+spec:
+  selector:
+    app: sentinelx-blockchain
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sentinelx-security
+spec:
+  selector:
+    app: sentinelx-security
+  ports:
+    - protocol: TCP
+      port: 8001
+      targetPort: 8001

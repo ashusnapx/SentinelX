@@ -1,0 +1,87 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sentinelx-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: sentinelx-frontend
+  template:
+    metadata:
+      labels:
+        app: sentinelx-frontend
+    spec:
+      containers:
+      - name: sentinelx-frontend
+        image: sentinelx-frontend:latest
+        ports:
+        - containerPort: 3000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sentinelx-iot-sim
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: sentinelx-iot-sim
+  template:
+    metadata:
+      labels:
+        app: sentinelx-iot-sim
+    spec:
+      containers:
+      - name: sentinelx-iot-sim
+        image: sentinelx-iot-sim:latest
+        ports:
+        - containerPort: 8000
+        env:
+        - name: MQTT_BROKER
+          value: "sentinelx-mosquitto"
+        - name: MONGO_URI
+          value: "mongodb://sentinelx-mongodb:27017"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sentinelx-blockchain
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sentinelx-blockchain
+  template:
+    metadata:
+      labels:
+        app: sentinelx-blockchain
+    spec:
+      containers:
+      - name: sentinelx-blockchain
+        image: sentinelx-blockchain:latest
+        ports:
+        - containerPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sentinelx-security
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sentinelx-security
+  template:
+    metadata:
+      labels:
+        app: sentinelx-security
+    spec:
+      containers:
+      - name: sentinelx-security
+        image: sentinelx-security:latest
+        ports:
+        - containerPort: 8001
+        env:
+        - name: POSTGRES_URI
+          value: "postgresql://user:password@sentinelx-postgres:5432/sentinelx"

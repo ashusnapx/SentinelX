@@ -1,0 +1,67 @@
+# General
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python (Backend: IoT Sim & Security)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+dist/
+build/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Go (Backend: Blockchain)
+/backend/blockchain/sentinelx-blockchain
+/backend/blockchain/vendor/
+/backend/blockchain/bin/
+go.sum
+
+# Node.js / React (Frontend)
+**/node_modules/
+node_modules/
+/frontend/dist/
+/frontend/build/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.eslintcache
+
+# Docker
+docker-compose.override.yml
+.docker/
+
+# Solidity / Smart Contracts
+/smart-contracts/build/
+/smart-contracts/artifacts/
+/smart-contracts/cache/
+/smart-contracts/node_modules/
+
+# Logs
+*.log
+
+# OS Generated
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
